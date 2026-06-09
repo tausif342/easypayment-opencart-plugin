@@ -1,0 +1,41 @@
+<div class="buttons">
+  <div class="pull-right">
+    <input type="button" value="{{ button_confirm }}"
+           id="button-confirm"
+           class="btn btn-primary"
+           data-loading-text="{{ text_confirm }}" />
+  </div>
+</div>
+
+<script type="text/javascript">
+<!--
+$('#button-confirm').on('click', function() {
+    var element = this;
+
+    $.ajax({
+        url: 'index.php?route=extension/payment/easy_payment|send',
+        type: 'post',
+        dataType: 'json',
+        beforeSend: function() {
+            $('#button-confirm').button('loading');
+        },
+        complete: function() {
+            $('#button-confirm').button('reset');
+        },
+        success: function(json) {
+            // If the server returns a redirect URL directly
+            if (json && json.redirect) {
+                location = json.redirect;
+            } else {
+                // The controller will redirect via PHP — reload the page
+                // in case the redirect did not happen
+                location.reload();
+            }
+        },
+        error: function(xhr, ajaxOptions, thrownError) {
+            alert(thrownError + "\r\n" + xhr.statusText + "\r\n" + xhr.responseText);
+        }
+    });
+});
+//-->
+</script>

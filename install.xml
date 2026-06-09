@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<modification>
+    <name>Easy Payment Gateway</name>
+    <code>easypayment_gateway</code>
+    <version>1.0.0</version>
+    <author>Easy Payment</author>
+    <link>https://easypayment.io</link>
+
+    <!-- Add Easy Payment webhook route to the catalog controller -->
+    <operation>
+        <search><![CDATA[
+        // Startup router
+        ]]></search>
+        <add position="after"><![CDATA[
+        // Easy Payment webhook route (no session required)
+        if (isset($this->request->get['route']) && $this->request->get['route'] === 'extension/payment/easy_payment|webhook') {
+            $controller = new \ControllerExtensionPaymentEasyPayment($this->registry);
+            $controller->webhook();
+            exit;
+        }
+        ]]></add>
+    </operation>
+</modification>
